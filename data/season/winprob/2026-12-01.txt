@@ -1,0 +1,5 @@
+Kevin Durant|roll|roll|4.4|49.4|lock:17.25:0.6696|roll:34.76:0.7817|-0.21|agree
+Kyrie Irving|bench|bench|0.8|49.0|bench:39.21:0.7869|hold:37.91:0.7786|0.01|agree
+Austin Reaves|bench|bench|-0.2|47.9|bench:40.03:0.7855|hold:39.94:0.7849|0.11|agree
+Grayson Allen|bench|bench|4.4|49.4|bench:35.41:0.7856|hold:32.02:0.7645|-0.07|agree
+Domantas Sabonis|bench|bench|-0.5|48.9|bench:40.46:0.7861|hold:39.26:0.7783|-0.10|agree
