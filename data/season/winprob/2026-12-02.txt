@@ -1,0 +1,7 @@
+Darius Garland|lock|lock|-2.2|42.6|lock:41.50:0.8218|roll:31.86:0.7491|0.00|agree
+Coby White|lock|lock|-0.2|42.6|lock:39.50:0.8218|roll:23.78:0.6960|0.00|agree
+Michael Porter Jr.|lock|lock|4.3|42.6|lock:35.00:0.8218|roll:24.99:0.7447|0.00|agree
+Austin Reaves|roll|roll|-6.7|38.6|lock:15.25:0.5880|roll:40.13:0.7896|-0.30|agree
+Grayson Allen|roll|roll|-3.9|40.5|lock:13.00:0.5889|roll:18.27:0.6320|0.12|agree
+Anthony Davis|bench|bench|-7.7|40.2|bench:46.89:0.8218|hold:45.82:0.8147|-0.00|agree
+Jarrett Allen|bench|bench|-3.9|40.5|bench:42.87:0.8199|hold:37.33:0.7840|0.17|agree
