@@ -165,7 +165,8 @@ def opp_locks(D, R, m):
     if flags:
         D.para(f"Check in Sleeper: {', '.join(flags)}. If a lock wasn't made, record it.",
                f"<b>Check in Sleeper:</b> {H.escape(', '.join(flags))}. If a lock wasn't made, record it.")
-    D.para("Sleeper's public data doesn't show locks, so these are the email's guess. Their lineup assumes any of "
+    D.para("Sleeper's public data doesn't show locks, so these are the email's guess. It assumes they never lock "
+           "a score below 30. Their lineup assumes any of "
            "their games could have counted. If the app shows a lock wasn't made (or a different game was locked): "
            "GitHub app > Actions > lock record > team: opponent, call: roll (or lock), with the game date. "
            "It matters most when a later game beat the locked score.", muted=True)

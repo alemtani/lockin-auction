@@ -343,6 +343,8 @@ class OpponentLocks(unittest.TestCase):
         self.assertEqual(model.held_options(self.G, {'2026-11-10': False}), [54.5, 72.5])
         self.assertEqual(model.held_options(self.G, {'2026-11-13': True}), [54.5])
         self.assertEqual(model.held_options(self.G, {'2026-11-14': False}), [72.5])  # rode the last game: he holds it
+        low = [dict(date='2026-11-10', fp=22.0), dict(date='2026-11-12', fp=41.0), dict(date='2026-11-13', fp=18.0)]
+        self.assertEqual(model.held_options(low, None, 30), [18.0, 41.0])  # 22 was never locked; 18 is his latest
         self.assertEqual(model.held_options([]), [])
 
     def test_report_flags_a_ride_that_paid(self):

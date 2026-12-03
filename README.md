@@ -31,7 +31,7 @@ A daily email at 3:00am PT. Every morning the slot planner (`season/planner.py`)
 - `season/backtest.py`: replays finished weeks for all rosters. On weeks 1 to 3 the planner scored +13.8 per week over the old per-player calls, with about 17 lineup changes per week. `LOCK_NOW=99` turns early locks off.
 - `data/season/`: game log, one belief snapshot per day (`history/`), each email (`out/`), and the planner's lock calls (`planner_locks/`).
 - `data/season/locks.txt`: your own lock record, for days you did not follow the email. Sleeper's public data shows no locks, so the email assumes you followed every call.
-- `data/season/opp_locks.txt`: your opponent's real locks, where the email guessed wrong. The email guesses their locks with the old per-player rule and lists each guess under **Their locks (assumed)**, flagged *check: riding paid* when a later game beat it. Their lineup is the best one from their whole roster (any game could have counted). A record on a game also means no earlier game was locked.
+- `data/season/opp_locks.txt`: your opponent's real locks, where the email guessed wrong. The email guesses their locks with the old per-player rule, but never a score below 30 (nobody locks that low), and lists each guess under **Their locks (assumed)**, flagged *check: riding paid* when a later game beat it. Their lineup is the best one from their whole roster (any game could have counted). A record on a game also means no earlier game was locked.
 - Both files: one line per game, `date of the game|player name|lock or roll` (roll = that game was not locked). Add lines with the **lock record** action below (`season/add_lock.py`).
 - Tests: `python3 -m unittest discover season`.
 

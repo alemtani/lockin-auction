@@ -319,6 +319,8 @@ def main():
                 return override[date, pid]
             if not mine and model.recorded_lock(opp_rec.get(pid), date) is not None:
                 return model.recorded_lock(opp_rec[pid], date)
+            if not mine and fp < model.OPP_MIN_LOCK:  # nobody locks a score that low
+                return False
             if mine and (pid, date) in auto:
                 return True
             if mine and date >= PLAN_START:
@@ -368,7 +370,8 @@ def main():
         if opp:
             # Their games so far count too. We can't see their past lineups or locks. Lineup: assume every game
             # could have counted (they swap players in to try them), so their best lineup from the whole roster.
-            # Locks: opp_locks.txt where you recorded one, else assume they lock like the old per-player calls.
+            # Locks: opp_locks.txt where you recorded one, else assume they lock like the old per-player calls,
+            # but never a score below model.OPP_MIN_LOCK.
             oval, owg = {}, {}
             for pid in opp['players'] or []:
                 if pid in B and pid not in (opp.get('reserve') or []):
@@ -378,7 +381,7 @@ def main():
             olocked = [pid for pid, wg in owg.items() if wg['locked']]
             otot, opicks = lineup.best_lineup([(pid, B[pid]['pos'], v) for pid, v in oval.items()], pinned=olocked)
             # What they hold now from games already played: the guess, and the range over every lock they could have made.
-            hold = {pid: model.held_options(wg['games'], opp_rec.get(pid)) for pid, wg in owg.items()}
+            hold = {pid: model.held_options(wg['games'], opp_rec.get(pid), model.OPP_MIN_LOCK) for pid, wg in owg.items()}
             banked = [lineup.best_lineup([(pid, B[pid]['pos'], f(h)) for pid, h in hold.items() if h])[0] for f in (min, max)]
             guess = lineup.best_lineup([(pid, B[pid]['pos'], wg['current']) for pid, wg in owg.items() if wg['current'] is not None],
                                        pinned=olocked)[0]

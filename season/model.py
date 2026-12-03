@@ -229,10 +229,14 @@ def recorded_lock(records, date):
     return False if date < max(records) else None
 
 
-def held_options(games, records=None):
+OPP_MIN_LOCK = 30  # nobody locks a score below this: the opponent's assumed locks and lock range skip it
+
+
+def held_options(games, records=None, min_lock=0):
     """Scores a player may hold now when you can't see his locks: any game he could have locked, or his latest.
 
     games: his games so far, oldest first, each {'date', 'fp'}. records: as in recorded_lock().
+    min_lock: an unrecorded game below this was never locked, so it is held only as his latest game.
     """
     if not games:
         return []
@@ -240,7 +244,7 @@ def held_options(games, records=None):
         if records and records.get(g['date']):
             return [g['fp']]
     cut = max(records) if records else ''
-    return sorted({g['fp'] for g in games if g['date'] > cut} | {games[-1]['fp']})
+    return sorted({g['fp'] for g in games if g['date'] > cut and g['fp'] >= min_lock} | {games[-1]['fp']})
 
 
 def game_avail(a, injury, projected, sits, first=True, a_season=None):
