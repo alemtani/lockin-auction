@@ -5,3 +5,4 @@
 # Example:
 # 2026-11-10|Kevin Durant|lock
 # 2026-11-10|LaMelo Ball|roll
+2026-11-30|Michael Porter Jr.|roll
