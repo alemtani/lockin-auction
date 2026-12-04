@@ -1,40 +1,46 @@
 Lock-In Fri 12/4: lock calls + lineup
 
-Week 7 vs The AA Meeting: you 393, them 355 (expected). Win chance 100%.
+Week 7 vs The AA Meeting: you 390, them 355 (expected). Win chance 94%.
 
 LAST NIGHT (THU 12/3)
-Player         Score  Avg exp  Minutes  Call  
-Jarrett Allen  45.8   29       32       WAIT  
-Anthony Davis  32.0   39       37       LOCKED
+Player         Score  Avg exp  Minutes  Call        
+Jarrett Allen  45.8   29       32       LOCK at UTIL
+Anthony Davis  32.0   39       37       DROP        
 
 LOCK CALLS THIS MORNING
-- WAIT: Jarrett Allen holds 45.8 at UTIL and needs 38. No game today, so it waits. Lock it on Sun, his next game, unless the bar moves.
+- LOCK Jarrett Allen (45.8) at UTIL now. He needs 33, so it is safe by 12. Waiting for his next game (Sun) gains nothing, and a missed morning would let that game replace it.
+- BENCH Anthony Davis: his 32.0 is below the bar, and he needs 41. A player who plays today needs his slot. Benching drops it. Fresh, UTIL is worth 41 from these tries: Fri Irving, Sat Lillard, Sun Davis.
 - WAIT: Domantas Sabonis holds 32.2 at F and needs 31. No game today, so it waits. Lock it on Sun, his next game, unless the bar moves.
 A score can wait until the player's next game. The call comes the morning he plays again: lock it, or today's game replaces it. A waiting score locks now when it beats its bar by 10 or more. 'Needs' = what your other slots give up without him, so the bar depends on your whole roster, not just his own games. A lock goes in the most restrictive slot he fits. A waiting player stays in his slot, and a score below its bar is benched only when someone who plays today needs the slot. Sleeper doesn't share your locks, so this email assumes you followed every call. If you didn't, add a line to data/season/locks.txt.
 
+WIN CHANCE CHECK (SHADOW: NOT ACTED ON)
+Win chance agrees with every call today.
+Anthony Davis: bench 94.4%, hold 93.3%. Rest of the week: +0, swing ±21.
+The calls above pick the most expected points. This check scores the same choices by your chance to win the week, from where the rest of your lineup and theirs stand (a lead, plus the swing still to come, padded for what the model can't see and for their locks, which Sleeper doesn't share). It speaks up only when win chance rises by 1 point or more for at most 2 expected points. Early in the week the swing is large and it nearly always agrees. Follow the calls above; this is a trial.
+
 TODAY'S LINEUP
-Slot  Player              Today                      Lock if >=  If below  Note          
-PG    Darius Garland      locked 41.5                                      DTD, plays 65%
-SG    Coby White          locked 39.5                                                    
-G     Jamal Murray        locked 55.2                                                    
-SF    Kevin Durant        locked 46.5                                                    
-PF    Michael Porter Jr.  locked 45.0                                                    
-F     Domantas Sabonis    holds 32.2, no game today                                      
-C     John Collins        locked 46.2                                                    
-UTIL  Anthony Davis       locked 40.8                                                    
-UTIL  Jarrett Allen       holds 45.8, no game today                                      
-BN    Kyrie Irving        plays today                                                    
-BN    Damian Lillard      1 game left                                      DTD, plays 65%
-IR    Lauri Markkanen     IR                                               Out, plays 10%
-BN    Grayson Allen       0 games left                                                   
-BN    LaMelo Ball         1 game left                                      DTD, plays 10%
-BN    Austin Reaves       1 game left                                                    
-Your Sleeper lineup already matches.
+Slot  Player              Today                      Lock if >=  If below                             Note          
+PG    Darius Garland      locked 41.5                                                                 DTD, plays 65%
+SG    Coby White          locked 39.5                                                                               
+G     Jamal Murray        locked 55.2                                                                               
+SF    Kevin Durant        locked 46.5                                                                               
+PF    Michael Porter Jr.  locked 45.0                                                                               
+F     Domantas Sabonis    holds 32.2, no game today                                                                 
+C     John Collins        locked 46.2                                                                               
+UTIL  Jarrett Allen       locked 45.8 (lock now)                                                                    
+UTIL  Kyrie Irving        plays today (free try)     34          bench him, try Damian Lillard (Sat)                
+BN    Anthony Davis       drops his 32.0                                                                            
+BN    Damian Lillard      1 game left                                                                 DTD, plays 65%
+IR    Lauri Markkanen     IR                                                                          Out, plays 10%
+BN    Grayson Allen       0 games left                                                                              
+BN    LaMelo Ball         1 game left                                                                 DTD, plays 10%
+BN    Austin Reaves       1 game left                                                                               
+Change in Sleeper: UTIL: Jarrett Allen (now Anthony Davis); UTIL: Kyrie Irving (now Jarrett Allen).
 'Free try' = the slot holds no score, so any score helps and you can still replace it. 'Lock if >=' = the score he needs, judged the morning of his next game. 'If below' = what the slot does then. 'plays' = his chance to play each game left. Status can change during the week: an Out player can be back later, and Sleeper's return date is in these numbers. The email re-checks every player each morning.
 
 WEEK PLAN (RE-PLANNED EVERY MORNING)
 - F: Domantas Sabonis holds 32.2 (needs 31), decided Sun
-- UTIL: Jarrett Allen holds 45.8 (needs 38), decided Sun
+- UTIL (worth 41): Fri Irving, Sat Lillard, Sun Davis
 Who tries each open slot, by day. Each player has one home slot, so his games count once. 'Worth' = what the slot can expect from these tries: lock a try that beats what the later tries can still expect, else roll to the next one.
 Their best: Shai Gilgeous-Alexander 55, Scottie Barnes 54, Alperen Şengün 52.
 
@@ -53,10 +59,10 @@ WAIVER PICKUPS
 No move. No rising free agent beats your roster by enough. The closest:
 1. Add Kris Dunn (PG/SG LAC), drop LaMelo Ball: +0.5 per week (not enough).
 averaging 16 in 21 games vs projected 13 (+3), last 3: 11 → we now expect 15 (trust in real games 84%); 1 games left this week, 2 next
-2. Add Paul Reed (C/PF DET), drop LaMelo Ball: +0.5 per week (not enough).
-averaging 22 in 20 games vs projected 16 (+6), last 3: 26 → we now expect 20 (trust in real games 61%); minutes up: 18 → 26. Check if a teammate is out; the boost may end when he returns; 1 games left this week, 1 next
-3. Add Bennett Stirtz (PG/SG OKC), drop LaMelo Ball: +0.4 per week (not enough).
+2. Add Bennett Stirtz (PG/SG OKC), drop LaMelo Ball: +0.4 per week (not enough).
 averaging 12 in 22 games vs projected 8 (+4), last 3: 10 → we now expect 12 (trust in real games 87%); minutes up: 16 → 21. Check if a teammate is out; the boost may end when he returns; 1 games left this week, 2 next
+3. Add Derrick Jones Jr. (PF/SF LAC), drop LaMelo Ball: +0.3 per week (not enough).
+averaging 19 in 20 games vs projected 15 (+3), last 3: 34 → we now expect 18 (trust in real games 83%); 1 games left this week, 2 next
 Only rising players are listed: beating their projection, or minutes up. Gain = how much more your open slots expect this week with him instead, plus half of next week, from the same slot plan as the lock calls. Your 13th and 14th players count, because they get tries. A move needs +4 for a free agent, +8 if it costs waiver priority (twice the Monday bar, so you don't churn mid-week).
 
 OUTLOOK CHANGES THIS WEEK
