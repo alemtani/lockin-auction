@@ -1,0 +1,2 @@
+Michael Porter Jr.|lock|lock|-18.6|57.2|lock:35.50:0.6161|roll:34.55:0.6077|0.00|agree
+Coby White|roll|roll|-14.4|55.0|lock:5.75:0.4378|roll:31.02:0.6150|-0.31|agree
