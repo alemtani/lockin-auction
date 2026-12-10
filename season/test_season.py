@@ -243,6 +243,39 @@ class Planner(unittest.TestCase):
             self.assertEqual(calls[0]['kind'], kind)
             self.assertTrue(calls[0]['close'])
 
+    def test_floor_rolls_a_score_that_beats_its_bar(self):
+        # a holds 25, well over his bar (nobody else, so any score beats an empty slot), and plays today.
+        pl = self.pool(a=(['C'], {2: 20, 3: 20}))
+        _, _, calls = self.P.morning(2, [2, 3], {6: 'a'}, {'a': 25.0}, set(), pl)
+        self.assertEqual(calls[0]['kind'], 'lock')
+        locked = set()
+        _, _, calls = self.P.morning(2, [2, 3], {6: 'a'}, {'a': 25.0}, locked, pl, floor=30)
+        self.assertEqual((calls[0]['kind'], calls[0]['floor'], locked), ('roll', 30, set()))
+        _, _, calls = self.P.morning(2, [2, 3], {6: 'a'}, {'a': 31.0}, set(), pl, floor=30)
+        self.assertEqual(calls[0]['kind'], 'lock')
+
+    def test_floor_applies_on_his_last_game(self):
+        # a holds 25 and plays today, his last game: locking 25 vs riding today is still a lock call.
+        pl = self.pool(a=(['C'], {2: 20}))
+        _, _, calls = self.P.morning(2, [2], {6: 'a'}, {'a': 25.0}, set(), pl, floor=30)
+        self.assertEqual(calls[0]['kind'], 'roll')
+
+    def test_floor_waiting_score_is_not_kept(self):
+        # a holds 25, no game today, plays day 3. He won't lock 25, so it is not a 'keep' (wait to lock).
+        pl = self.pool(a=(['C'], {3: 20}), b=(['PG'], {2: 25}))
+        _, _, calls = self.P.morning(2, [2, 3], {6: 'a'}, {'a': 25.0}, set(), pl, lock_now=99)
+        self.assertEqual(calls[0]['kind'], 'keep')
+        _, _, calls = self.P.morning(2, [2, 3], {6: 'a'}, {'a': 25.0}, set(), pl, lock_now=99, floor=30)
+        self.assertIn(calls[0]['kind'], ('hold', 'drop'))
+        self.assertGreaterEqual(calls[0]['bar'], 30)
+
+    def test_floor_ignores_a_score_with_no_game_left(self):
+        # a holds 25 and has no games left: it counts anyway, so the floor changes nothing.
+        pl = self.pool(a=(['C'], {}), b=(['PG'], {2: 25}))
+        _, _, c0 = self.P.morning(2, [2, 3], {6: 'a'}, {'a': 25.0}, set(), pl)
+        _, _, c1 = self.P.morning(2, [2, 3], {6: 'a'}, {'a': 25.0}, set(), pl, floor=30)
+        self.assertEqual([c['kind'] for c in c0], [c['kind'] for c in c1])
+
     def test_waiting_player_stays_put(self):
         # Last night: a (C/PF, holds 50, plays day 3) sat at PF. Today c (C) plays. a stays at PF, c takes C.
         pl = self.pool(a=(['C', 'PF'], {3: 30}), c=(['C'], {2: 25, 3: 25}))

@@ -21,6 +21,7 @@ import fetch, lineup, model, planner
 
 MU_SHIFT = float(os.environ.get('MU_SHIFT', 0))  # experiment: points added to every estimate
 LOCK_NOW = float(os.environ.get('LOCK_NOW', planner.LOCK_NOW))  # experiment: lock-now margin (99 = never)
+LOCK_FLOOR = float(os.environ.get('LOCK_FLOOR', 0))  # experiment: never lock below this (the email uses planner.LOCK_FLOOR)
 HEALTHY_A = 0.93  # chance he plays when he played his team's last game
 MISSED_A = (0.3, 0.6)  # missed his team's last game: next game, later games
 
@@ -105,7 +106,7 @@ def run():
                 for i, d in enumerate(dates):
                     V = view(d)
                     before = dict(holder)
-                    holder, _, _ = planner.morning(d, dates[i:], holder, score, locked, V, lock_now=LOCK_NOW)
+                    holder, _, _ = planner.morning(d, dates[i:], holder, score, locked, V, lock_now=LOCK_NOW, floor=LOCK_FLOOR)
                     if i:
                         ENDS['plan']['moves'] += sum(before.get(s) != holder.get(s) for s in range(len(SL)))
                     for p in list(score):

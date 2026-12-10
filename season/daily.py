@@ -27,6 +27,7 @@ DROP_POOL = 5       # my lowest-value players to test as drops
 GAIN_FA = 2.0       # points per week: free agent, no claim needed
 GAIN_CLAIM = 4.0    # points per week: player on waivers, costs priority
 NEXT_WEEK = 0.5     # weight of next week's value in waiver math
+LOCK_FLOOR = planner.LOCK_FLOOR  # points: you never lock below this, so the calls don't either
 TIE = 1.5           # points: a close call, for lineups and locks alike. Favorite plays it safe, underdog takes the risk.
 RISE_MIN = 1.25     # recent minutes this far above his projected minutes = a bigger role
 MIX = 0.5           # weight of Sleeper's game-by-game projection in this week's expected points
@@ -436,7 +437,7 @@ def main():
     was_locked, held = set(locked), dict(score)
     game_date = {p: week_games[p].get('current_date') for p in score}
     if day in dates:
-        new, notes, calls = planner.morning(day, dates, holder, score, locked, pv, tie=TIE, safe=fav)
+        new, notes, calls = planner.morning(day, dates, holder, score, locked, pv, tie=TIE, safe=fav, floor=LOCK_FLOOR)
     else:  # no games today: nothing to decide
         new, notes, calls = dict(holder), {}, []
     os.makedirs(LDIR, exist_ok=True)
@@ -475,7 +476,12 @@ def main():
             opts = planner.lock_options(p, i, later, new, score, locked, pv) if later else []
             if opts:
                 bar, t = opts[0]
-                r['bar'] = f'{bar:.0f}' + (f' (at {lineup.SLOTS[t]})' if t != i else '')
+                if not any(d in pv[p]['games'] for d in later):  # his last game: it counts anyway, nothing to lock
+                    r['bar'] = f'keep at {bar:.0f}+ (last game)'
+                elif bar < LOCK_FLOOR:
+                    r['bar'] = f'lock at {LOCK_FLOOR:.0f}+ (your floor)'
+                else:
+                    r['bar'] = f'lock at {bar:.0f}+' + (f' (at {lineup.SLOTS[t]})' if t != i else '')
                 nx = next((g for g in notes.get(i, {}).get('plan', []) if g[1] > day), None)
                 r['if_below'] = ('nobody else: his score stays' if not nx else f'roll into his next game ({dn(nx[1])})' if nx[0] == p
                                  else f'bench him, try {nm(nx[0])} ({dn(nx[1])})')

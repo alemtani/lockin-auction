@@ -133,6 +133,7 @@ def lock_options(p, s, days, holder, score, locked, players):
 LOCK_NOW = 10.0  # points: a waiting score this far above its bar locks now, so a missed morning can't lose it
 SLOT_TIE = 1.0   # points: lock in the most restrictive slot unless another slot's bar is lower by more than this
 MOVE_TIE = 1.0   # points: a waiting player moves to another slot only if that is worth more than this
+LOCK_FLOOR = 30.0  # points: the user never locks a score below this (stated 2026-12-10), whatever its bar
 
 
 def rank(s, backups=None):
@@ -176,13 +177,16 @@ def seat(rows, slots, cur, held):
     return dict(max(dp.values(), key=lambda x: x[0])[1])
 
 
-def morning(day, days, holder, score, locked, players, tie=0.0, safe=True, lock_now=LOCK_NOW):
+def morning(day, days, holder, score, locked, players, tie=0.0, safe=True, lock_now=LOCK_NOW, floor=0.0):
     """The morning move: lock calls, then today's starter for every open slot, with as few moves as possible.
 
     holder: slot -> pid. score: pid -> current score (started players only). locked: set of slots.
     days: the week's game days from today on. Returns (new holder, notes per slot, calls).
     tie, safe: a close call is a lock within `tie` points of its bar. safe (the favorite) locks it,
     otherwise (the underdog) rolls it. The same rule as the lineup and the old lock calls.
+    floor: never lock a score below this, even when it beats its bar (the user's own rule). A holder who plays
+    today rolls instead (the call's `floor` is set when the floor changed it); a waiting one with a game left is treated as below his bar.
+    A score with no game left to replace it isn't a lock decision (it counts anyway), so the floor doesn't touch it.
 
     1. Lock calls, highest score first. A holder who plays today: lock now, or today's game replaces the score.
        A holder with no game today locks now only if his score beats the bar by `lock_now` or more.
@@ -214,6 +218,11 @@ def morning(day, days, holder, score, locked, players, tie=0.0, safe=True, lock_
         pinned = {holder[u] for u in locked}
         backups = [v['pos'] for q, v in players.items() if q not in pinned and any(d in v['games'] for d in days)]
         gap, bar, t = pick(opts, backups)
+        if x < floor and any(d >= day and d in players[p]['games'] for d in days):  # a game left decides it
+            if plays:  # it would lock on the math, but you never lock this low: today's game replaces it
+                calls.append(dict(p=p, kind='roll', x=x, bar=bar, slot=t, from_slot=s, close=False,
+                                  floor=floor if gap >= 0 else None))
+            continue  # no game today: it waits, and step 2 sees the floor
         close = abs(gap) < tie
         if plays and gap < (-tie if safe else tie):
             calls.append(dict(p=p, kind='roll', x=x, bar=bar, slot=t, from_slot=s, close=close))
@@ -250,8 +259,10 @@ def morning(day, days, holder, score, locked, players, tie=0.0, safe=True, lock_
         opts = {s: x + total(avail, days, [t for t in free if t != s], exclude={p}) for s in free
                 if lineup.fits(pool[p]['pos'], SLOTS[s])}
         best = max(opts, key=opts.get) if opts else None
-        if best is None or opts[best] < base:
-            below.append((x, p, s0, base - (opts[best] - x) if opts else None))
+        doomed = x < floor and any(d > day for d in pool[p]['games'])  # he won't lock it, so his next game replaces it
+        if best is None or opts[best] < base or doomed:
+            bar = base - (opts[best] - x) if opts else None
+            below.append((x, p, s0, max(bar, floor) if doomed and bar is not None else bar))
             continue
         s = s0 if s0 in opts and opts[s0] >= opts[best] - MOVE_TIE else best
         new[s] = p

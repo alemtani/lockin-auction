@@ -94,6 +94,9 @@ def call_line(c, tie):
         why = ' You are the favorite, so play it safe.' if c.get('close') else ''
         return f"LOCK {n} ({x:.1f}) at {c['slot']}{moved}. He needed {bar:.1f}.{close}{why}"
     if c['kind'] == 'roll':
+        if c.get('floor'):
+            return (f"DON'T LOCK {n} ({x:.1f}). It beats its bar ({bar:.1f}), but it is under your {c['floor']:.0f} floor. "
+                    "He plays today, and that game replaces it.")
         why = ' You are the underdog, so take the chance.' if c.get('close') else ''
         return f"DON'T LOCK {n} ({x:.1f}). He plays today, and that game replaces it. Locking needed {bar:.1f}.{close}{why}"
     if c['kind'] == 'keep':
@@ -205,6 +208,7 @@ def render(R):
         D.para('None. No player has an open score.')
     D.para("A score can wait until the player's next game. The call comes the morning he plays again: lock it, "
            "or today's game replaces it. A waiting score locks now when it beats its bar by 10 or more. "
+           "Nothing locks below 30, your floor. "
            "'Needs' = what your other slots give up without him, so the bar depends on your whole roster, "
            "not just his own games. A lock goes in the most restrictive slot he fits. A waiting player stays in his "
            "slot, and a score below its bar is benched only when someone who plays today needs the slot. "
@@ -237,7 +241,7 @@ def render(R):
         return ', '.join(bits)
     rows = [[x['slot'], x['name'], x['today'], x['bar'], x['if_below'], note(x)] for x in R['plan']]
     rows += [[b['slot'], b['name'], b['today'], '', '', note(b)] for b in R['bench']]
-    D.table(['Slot', 'Player', 'Today', 'Lock if >=', 'If below', 'Note'], rows)
+    D.table(['Slot', 'Player', 'Today', 'Bar', 'If below', 'Note'], rows)
     if R.get('lock_mismatch'):
         names = ', '.join(R['lock_mismatch'])
         who = 'that player' if len(R['lock_mismatch']) == 1 else 'those players'
@@ -253,7 +257,9 @@ def render(R):
     else:
         D.para('Your Sleeper lineup already matches.')
     D.para("'Free try' = the slot holds no score, so any score helps and you can still replace it. "
-           "'Lock if >=' = the score he needs, judged the morning of his next game. 'If below' = what the slot does then. "
+           "'Bar': 'lock at' = the score to lock, judged the morning of his next game (never below your floor). "
+           "'keep at' = his last game this week: the score counts anyway, so the only call is to keep it or bench him "
+           "for a later try in that slot. 'If below' = what the slot does then. "
            "'plays' = his chance to play each game left. Status can change during the week: an Out player can be back "
            "later, and Sleeper's return date is in these numbers. The email re-checks every player each morning.", muted=True)
 
