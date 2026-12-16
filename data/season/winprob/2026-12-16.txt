@@ -1,8 +1,6 @@
-Anthony Davis|roll|roll|-6.7|51.6|lock:43.50:0.7620|roll:48.04:0.7800|-0.07|agree
-LaMelo Ball|lock|lock|-9.0|53.2|lock:42.25:0.7342|roll:31.63:0.6606|0.00|agree
-Austin Reaves|lock|roll|-7.2|53.2|lock:40.50:0.7342|roll:42.95:0.7424|-0.04|no-match
-Jarrett Allen|roll|roll|-13.7|51.0|lock:26.00:0.5956|roll:33.23:0.6463|-0.05|agree
-Lauri Markkanen|roll|roll|-3.1|52.0|lock:25.50:0.6669|roll:33.88:0.7190|-0.08|agree
-Kevin Durant|roll|roll|-7.1|52.3|lock:25.00:0.6343|roll:40.08:0.7327|-0.13|agree
-Michael Porter Jr.|roll|roll|-14.7|51.2|lock:8.50:0.4515|roll:36.25:0.6593|-0.10|agree
-Jamal Murray|bench|bench|-13.7|51.0|bench:47.21:0.7364|hold:46.91:0.7341|0.06|agree
+Anthony Davis|roll|roll|-2.8|53.3|lock:43.50:0.7773|roll:48.01:0.7936|-0.06|agree
+LaMelo Ball|lock|lock|-5.1|54.8|lock:42.25:0.7509|roll:31.63:0.6812|0.00|agree
+Austin Reaves|roll|roll|-2.7|53.4|lock:40.50:0.7603|roll:42.91:0.7671|-0.05|agree
+Lauri Markkanen|roll|roll|0.8|53.7|lock:25.50:0.6879|roll:33.90:0.7368|-0.09|agree
+Kevin Durant|roll|roll|-3.2|53.9|lock:25.00:0.6570|roll:40.08:0.7496|-0.12|agree
+Michael Porter Jr.|roll|roll|-10.9|52.9|lock:8.50:0.4819|roll:36.25:0.6805|-0.07|agree
