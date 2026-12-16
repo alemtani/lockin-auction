@@ -356,6 +356,14 @@ class OpponentLocks(unittest.TestCase):
     """Sleeper doesn't share the opponent's locks: the email guesses them, and your record corrects a guess."""
     G = [dict(date='2026-11-10', fp=43.75), dict(date='2026-11-13', fp=54.5), dict(date='2026-11-14', fp=72.5)]
 
+    def test_injury_override_counts_only_on_its_date(self):
+        import daily, tempfile
+        with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
+            f.write('# note\n2026-12-16 | Kyrie Irving | none\n2026-12-16 | Jamal Murray | Out\n2026-12-15 | Coby White | GTD\nbad line\n')
+        self.assertEqual(daily.injury_override(f.name, '2026-12-16'), {'kyrie irving': '', 'jamal murray': 'Out'})
+        self.assertEqual(daily.injury_override(f.name, '2026-12-17'), {})
+        os.remove(f.name)
+
     def test_roll_record_undoes_the_guessed_lock(self):
         guess = lambda d, fp: fp > 50  # the email would assume he locked 54.5
         self.assertEqual(model.week_state(self.G, lambda d: True, guess)['current'], 54.5)

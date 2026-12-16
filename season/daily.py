@@ -17,6 +17,7 @@ import fetch, lineup, model, planner, report, winprob
 
 OUT = 'data/season'
 LOCKS = f'{OUT}/locks.txt'
+INJURY = f'{OUT}/injury.txt'  # your injury news where Sleeper's tag is behind: date | player | status
 OPP_LOCKS = f'{OUT}/opp_locks.txt'  # the opponent's real locks, from the Sleeper app, where they differ from the email's guess
 WDIR = f'{OUT}/winprob'      # the win-chance check, one file per morning
 LDIR = f'{OUT}/planner_locks'  # the planner's lock calls, one file per morning: pid|slot|score|game date
@@ -155,6 +156,24 @@ def check_win_chance(day, dates, week_days, calls, new, locked, score, held, pv,
     return out
 
 
+def injury_override(path, day):
+    """Injury tags from injury.txt for this day: {player name, lowercased: tag}. 'none' clears Sleeper's tag.
+
+    A line counts only on its own date, so a stale line never outlives the news it fixed.
+    """
+    out = {}
+    if not os.path.exists(path):
+        return out
+    for l in open(path).read().splitlines():
+        parts = [x.strip() for x in l.split('#')[0].split('|')]
+        if len(parts) == 3 and (parts[2] in model.INJ_AVAIL or parts[2].lower() == 'none'):
+            if parts[0] == day:
+                out[parts[1].lower()] = '' if parts[2].lower() == 'none' else parts[2]
+        elif parts != ['']:
+            print(f'injury.txt: skipped line: {l}', file=sys.stderr)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--date')
@@ -176,12 +195,14 @@ def main():
 
     # Every player: belief now.
     B = {}
+    inj = injury_override(INJURY, day)
     for pid in set(priors) | set(games):
         p = players.get(pid) or {}
         if not p.get('team'):
             continue
         pr = priors.get(pid) or model.prior_unknown()
-        B[pid] = model.belief(pr, games.get(pid, []), len(played.get(p['team'], [])), p.get('injury_status') or '')
+        tag = inj.get((p.get('full_name') or '').lower(), p.get('injury_status') or '')
+        B[pid] = model.belief(pr, games.get(pid, []), len(played.get(p['team'], [])), tag)
         B[pid].update(name=p.get('full_name') or pid, pos=p.get('fantasy_positions') or [], team=p['team'])
 
     # This week's and next week's schedule from today on.

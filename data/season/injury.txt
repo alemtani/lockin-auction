@@ -1,0 +1,4 @@
+# Injury news Sleeper hasn't caught up with. Each line counts only on its date (the email's day).
+# One line per player: date | full name as in the email | tag (Out, DTD, GTD, Questionable, Doubtful, IR, Sus) or none to clear Sleeper's tag
+# Example: 2026-12-16 | Kyrie Irving | none
+2026-12-16 | Kyrie Irving | none
