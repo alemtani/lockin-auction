@@ -1,0 +1,2 @@
+Kyrie Irving|roll|roll|-5.6|45.0|lock:2.25:0.4704|roll:36.34:0.7436|-0.30|agree
+Darius Garland|bench|bench|-5.6|45.0|bench:40.60:0.7749|hold:37.88:0.7565|-0.15|agree
