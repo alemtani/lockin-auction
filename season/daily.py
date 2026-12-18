@@ -337,8 +337,11 @@ def main():
 
     def locked_on(pid, mine=True):
         def f(date, fp):
-            if mine and (date, pid) in override:
-                return override[date, pid]
+            if mine:  # your record wins; a lock on a later game this week also means this one wasn't locked
+                rec = model.recorded_lock({d: v for (d, q), v in override.items()
+                                           if q == pid and d in weeks[week]}, date)
+                if rec is not None:
+                    return rec
             if not mine and model.recorded_lock(opp_rec.get(pid), date) is not None:
                 return model.recorded_lock(opp_rec[pid], date)
             if not mine and fp < model.OPP_MIN_LOCK:  # nobody locks a score that low
