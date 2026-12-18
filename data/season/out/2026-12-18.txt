@@ -1,6 +1,6 @@
 Lock-In Fri 12/18: lock calls + lineup
 
-Week 9 vs I ❤️ Luka: you 352, them 321 (expected). Win chance 77%.
+Week 9 vs I ❤️ Luka: you 365, them 321 (expected). Win chance 85%.
 
 LAST NIGHT (THU 12/17)
 Player          Score  Avg exp  Minutes  Call     
@@ -19,13 +19,13 @@ A score can wait until the player's next game. The call comes the morning he pla
 
 WIN CHANCE CHECK (SHADOW: NOT ACTED ON)
 Win chance agrees with every call today.
-Anthony Davis: lock 78.7%, roll 73.9%. Rest of the week: -16, swing ±44. Kevin Durant: lock 73.8%, roll 78.6%. Rest of the week: -1, swing ±43. Michael Porter Jr.: lock 73.8%, roll 78.5%. Rest of the week: +1, swing ±42. Lauri Markkanen: lock 57.1%, roll 76.3%. Rest of the week: +2, swing ±42. Kyrie Irving: bench 78.8%, hold 76.4%. Rest of the week: +0, swing ±42.
+Anthony Davis: lock 86.2%, roll 82.1%. Rest of the week: -3, swing ±44. Kevin Durant: lock 82.6%, roll 86.2%. Rest of the week: +12, swing ±43. Michael Porter Jr.: lock 82.8%, roll 86.2%. Rest of the week: +14, swing ±42. Lauri Markkanen: lock 68.6%, roll 84.4%. Rest of the week: +15, swing ±42. Kyrie Irving: bench 86.3%, hold 84.4%. Rest of the week: +13, swing ±42.
 The calls above pick the most expected points. This check scores the same choices by your chance to win the week, from where the rest of your lineup and theirs stand (a lead, plus the swing still to come, padded for what the model can't see and for their locks, which Sleeper doesn't share). It speaks up only when win chance rises by 1 point or more for at most 2 expected points. Early in the week the swing is large and it nearly always agrees. Follow the calls above; this is a trial.
 
 TODAY'S LINEUP
 Slot  Player              Today                            Bar                       If below                                 Note             
 PG    LaMelo Ball         locked 42.2                                                                                                          
-SG    Austin Reaves       locked 40.5                                                                                                          
+SG    Austin Reaves       locked 53.5                                                                                                          
 G     Jamal Murray        locked 49.2 (lock now)                                                                                               
 SF    Kevin Durant        plays today (replaces his 28.5)  lock at 31+               roll into his next game (Sun)                             
 PF    Michael Porter Jr.  plays today (replaces his 25.2)  lock at 30+ (your floor)  bench him, try Domantas Sabonis (Sun)                     
