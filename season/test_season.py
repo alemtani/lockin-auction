@@ -346,6 +346,18 @@ class Planner(unittest.TestCase):
         self.assertEqual((lock['kind'], lock['slot']), ('lock', 6))
         self.assertNotIn('c', new.values())
 
+    def test_lock_leaves_room_for_a_waiting_score(self):
+        # a (C/PF) holds 80 at C. g (C) holds 45 at UTIL with no game today, a score worth keeping.
+        # Bars tie. Locking a at C would leave g a UTIL; at PF, g takes C and both UTILs stay open.
+        pl = self.pool(a=(['C', 'PF'], {2: 30, 3: 30}), g=(['C'], {3: 20}),
+                       f1=(['PF'], {2: 20, 3: 20}), f2=(['PF'], {2: 20}), f3=(['PF', 'SF'], {3: 20}),
+                       c2=(['C'], {2: 20}))
+        holder, score, locked = {6: 'a', 7: 'g'}, {'a': 80.0, 'g': 45.0}, set()
+        new, _, calls = self.P.morning(2, [2, 3], holder, score, locked, pl)
+        lock = next(c for c in calls if c['p'] == 'a')
+        self.assertEqual((lock['kind'], lock['slot']), ('lock', 4))
+        self.assertIn('g', new.values())
+
     def test_benched_score_is_gone(self):
         gs = [dict(date='mon', fp=30.0)]
         st = model.week_state(gs, lambda d: True, lambda d, fp: False, alive=lambda d: False)

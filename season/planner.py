@@ -10,7 +10,8 @@ Rules (confirmed by the user 2026-11-09):
 The idea: each slot is its own lock problem. Its games are whoever we plan to start there each day,
 so the lock math in model.LockIn works unchanged on a slot's planned games. A slot that can take
 anyone (UTIL) gets the best games, so its bar is high. A slot with few candidates (C) has a low bar.
-That is why a score is locked in the most restrictive slot where it clears the bar.
+That is why a score is locked in the most restrictive slot where it clears the bar, unless another slot
+within SLOT_TIE leaves the open slots more flexible for scores that are still waiting (flex).
 
 players (the planning view): pid -> dict(name, pos, games={date: (mu, a, sigma)}), games from today on.
 """
@@ -145,11 +146,37 @@ def rank(s, backups=None):
     return n, len(ok) if ok else 99
 
 
-def pick(opts, backups=None):
-    """opts: [(gap, bar, slot)]. The most restrictive slot within SLOT_TIE of the best gap.
-    backups: positions of your unpinned players who still have a game this week."""
+def flex(slots, waiting=()):
+    """How flexible these open slots stay once the waiting scores take their seats.
+    waiting: positions of other holders whose score waits for a later lock; each needs a slot he fits.
+    Returns (how many of them get a seat, how many positions the slots left over take: UTIL 5, G and F 2, others 1),
+    from the seating that seats the most and then leaves the most."""
+    best = {}
+    def go(i, left, seated):
+        if i == len(waiting):
+            v = (seated, sum(len(lineup.SLOT_OK[SLOTS[t]] or 'PG SG SF PF C'.split()) for t in left))
+            best['v'] = max(best.get('v', v), v)
+            return
+        go(i + 1, left, seated)
+        for t in set(left):
+            if lineup.fits(waiting[i], SLOTS[t]):
+                rest = list(left)
+                rest.remove(t)
+                go(i + 1, rest, seated + 1)
+    go(0, list(slots), 0)
+    return best['v']
+
+
+def pick(opts, backups=None, open_=None, waiting=()):
+    """opts: [(gap, bar, slot)]. Among slots within SLOT_TIE of the best gap: the one that leaves the open slots
+    most flexible once the waiting scores are seated (flex), then the most restrictive slot (rank).
+    backups: positions of your unpinned players who still have a game this week.
+    open_: the open slots now (None = skip the flexibility check). waiting: see flex."""
     g = max(o[0] for o in opts)
-    return min((o for o in opts if o[0] >= g - SLOT_TIE), key=lambda o: (rank(o[2], backups), -o[0]))
+    def key(o):
+        f = flex([t for t in open_ if t != o[2]], waiting) if open_ is not None else (0, 0)
+        return (-f[0], -f[1], rank(o[2], backups), -o[0])
+    return min((o for o in opts if o[0] >= g - SLOT_TIE), key=key)
 
 
 def seat(rows, slots, cur, held):
@@ -217,7 +244,14 @@ def morning(day, days, holder, score, locked, players, tie=0.0, safe=True, lock_
             continue
         pinned = {holder[u] for u in locked}
         backups = [v['pos'] for q, v in players.items() if q not in pinned and any(d in v['games'] for d in days)]
-        gap, bar, t = pick(opts, backups)
+        # Other scores that wait for a later lock (no game today) still need a slot they fit: Gafford's C score
+        # wants C or UTIL, so a C/PF lock that ties goes to PF and leaves C and both UTILs for him and the tries.
+        # Only a score worth keeping counts: at least the floor and its own best bar (a dead score gets benched).
+        waiting = [players[q]['pos'] for u, q in holder.items() if u not in locked and q != p and q in score
+                   and score[q] >= floor and day not in players[q]['games']
+                   and score[q] >= min((b for b, _ in lock_options(q, u, days, holder, score, locked, players)),
+                                       default=float('inf'))]
+        gap, bar, t = pick(opts, backups, [u for u in range(len(SLOTS)) if u not in locked], waiting)
         if x < floor and any(d >= day and d in players[p]['games'] for d in days):  # a game left decides it
             if plays:  # it would lock on the math, but you never lock this low: today's game replaces it
                 calls.append(dict(p=p, kind='roll', x=x, bar=bar, slot=t, from_slot=s, close=False,
