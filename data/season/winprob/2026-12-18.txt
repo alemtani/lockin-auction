@@ -1,0 +1,5 @@
+Anthony Davis|lock|lock|-15.8|44.2|lock:51.00:0.7870|roll:45.56:0.7388|0.00|agree
+Kevin Durant|roll|roll|-1.2|42.9|lock:28.50:0.7376|roll:36.24:0.7863|-0.22|agree
+Michael Porter Jr.|roll|roll|1.4|41.8|lock:25.25:0.7378|roll:32.99:0.7854|-0.22|agree
+Lauri Markkanen|roll|roll|2.1|42.5|lock:5.50:0.5710|roll:29.52:0.7632|-0.25|agree
+Kyrie Irving|bench|bench|0.1|42.5|bench:35.23:0.7883|hold:32.08:0.7645|0.29|agree
