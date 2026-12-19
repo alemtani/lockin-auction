@@ -1,0 +1,2 @@
+Daniel Gafford|lock|lock|13.2|32.2|lock:34.25:0.9297|roll:26.61:0.8696|0.00|agree
+Darius Garland|bench|bench|15.4|29.5|bench:31.73:0.9285|hold:27.25:0.9257|-0.15|agree
