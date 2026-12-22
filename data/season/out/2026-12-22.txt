@@ -1,0 +1,96 @@
+Lock-In Tue 12/22: lock calls + lineup
+
+Week 10 vs 2 peas ina Podz (<3 Podz): you 375, them 302 (expected). Win chance 92%.
+
+LAST NIGHT (MON 12/21)
+Player              Score  Avg exp  Minutes  Call      
+LaMelo Ball         57.0   29       35       LOCK at PG
+Jarrett Allen       31.2   27       32       HOLD      
+Jamal Murray        20.0   38       26       HOLD      
+Coby White          18.2   26       25       HOLD      
+Domantas Sabonis    17.0   28       22       DROP      
+Austin Reaves       12.8   37       37       DROP      
+Michael Porter Jr.  1.2    27       31       HOLD      
+
+LOCK CALLS THIS MORNING
+- LOCK LaMelo Ball (57.0) at PG now. He needs 40, so it is safe by 17. Waiting for his next game (Wed) gains nothing, and a missed morning would let that game replace it.
+- BENCH Domantas Sabonis: his 17.0 is below the bar, and he needs 36. A player who plays today needs his slot. Benching drops it. Fresh, F is worth 38 from these tries: Wed Sabonis, Sat Jr., Sun Sabonis.
+- BENCH Austin Reaves: his 12.8 is below the bar, and he needs 46. A player who plays today needs his slot. Benching drops it. Fresh, UTIL is worth 46 from these tries: Tue Irving, Wed Reaves, Fri Reaves, Sat Irving, Sun Reaves.
+- HOLD: Jarrett Allen holds 31.2 at C for today only. He needs 33, but nobody else plays C today, so keeping him costs nothing. Expect to bench him on Wed, his next game. Fresh, C is worth 35 from these tries: Tue Gafford, Wed Allen, Sat Gafford, Sun Allen.
+- HOLD: Jamal Murray holds 20.0 at G for today only. He needs 50, but nobody else plays G today, so keeping him costs nothing. Expect to bench him on Wed, his next game. Fresh, SG is worth 49 from these tries: Wed Murray, Fri Murray, Sun Murray.
+- HOLD: Coby White holds 18.2 at UTIL for today only. He needs 36, but nobody else plays UTIL today, so keeping him costs nothing. Expect to bench him on Wed, his next game. Fresh, G is worth 36 from these tries: Wed White, Sat White, Sun White.
+- HOLD: Michael Porter Jr. holds 1.2 at SF for today only. He needs 34, but nobody else plays SF today, so keeping him costs nothing. Expect to bench him on Wed, his next game. Fresh, F is worth 38 from these tries: Wed Sabonis, Sat Jr., Sun Sabonis.
+A score can wait until the player's next game. The call comes the morning he plays again: lock it, or today's game replaces it. A waiting score locks now when it beats its bar by 10 or more. Nothing locks below 30, your floor. 'Needs' = what your other slots give up without him, so the bar depends on your whole roster, not just his own games. A lock goes in the most restrictive slot he fits. A waiting player stays in his slot, and a score below its bar is benched only when someone who plays today needs the slot. Sleeper doesn't share your locks, so this email assumes you followed every call. If you didn't, add a line to data/season/locks.txt.
+
+WIN CHANCE CHECK (SHADOW: NOT ACTED ON)
+Win chance agrees with every call today.
+Domantas Sabonis: bench 94.4%, hold 94.4%. Rest of the week: +51, swing ±54. (simple view differs from the planner: not judged) Austin Reaves: bench 94.5%, hold 94.4%. Rest of the week: +43, swing ±54.
+The calls above pick the most expected points. This check scores the same choices by your chance to win the week, from where the rest of your lineup and theirs stand (a lead, plus the swing still to come, padded for what the model can't see and for their locks, which Sleeper doesn't share). It speaks up only when win chance rises by 1 point or more for at most 2 expected points. Early in the week the swing is large and it nearly always agrees. Follow the calls above; this is a trial.
+
+TODAY'S LINEUP
+Slot  Player              Today                      Bar                 If below                               Note                
+PG    LaMelo Ball         locked 57.0 (lock now)                                                                                    
+SG    Kyrie Irving        plays today (free try)     lock at 33+         bench him, try Jamal Murray (Wed)      Out, plays 10/10/74%
+G     Jamal Murray        holds 20.0, no game today                                                                                 
+SF    Michael Porter Jr.  holds 1.2, no game today                                                                                  
+PF    Anthony Davis       plays today (free try)     lock at 49+         roll into his next game (Wed)                              
+F     John Collins        plays today (free try)     lock at 32+ (at C)  bench him, try Domantas Sabonis (Wed)                      
+C     Jarrett Allen       holds 31.2, no game today                                                                                 
+UTIL  Coby White          holds 18.2, no game today                                                                                 
+UTIL  Daniel Gafford      plays today (free try)     lock at 32+ (at C)  bench him, try Austin Reaves (Wed)                         
+BN    Kevin Durant        2 games left                                                                                              
+IR    Damian Lillard      IR                                                                                    Out, plays 10/10/10%
+BN    Domantas Sabonis    drops his 17.0                                                                                            
+BN    Lauri Markkanen     3 games left                                                                                              
+BN    Darius Garland      3 games left                                                                          Out, plays 10/93/93%
+BN    Austin Reaves       drops his 12.8                                                                                            
+Change in Sleeper: SG: Kyrie Irving (now Austin Reaves); F: John Collins (now Domantas Sabonis); UTIL: Daniel Gafford (now Darius Garland).
+'Free try' = the slot holds no score, so any score helps and you can still replace it. 'Bar': 'lock at' = the score to lock, judged the morning of his next game (never below your floor). 'keep at' = his last game this week: the score counts anyway, so the only call is to keep it or bench him for a later try in that slot. 'If below' = what the slot does then. 'plays' = his chance to play each game left. Status can change during the week: an Out player can be back later, and Sleeper's return date is in these numbers. The email re-checks every player each morning.
+
+WEEK PLAN (RE-PLANNED EVERY MORNING)
+- SG (worth 49): Wed Murray, Fri Murray, Sun Murray
+- G (worth 36): Wed White, Sat White, Sun White
+- SF (worth 36): Wed Durant, Sun Durant
+- PF (worth 52): Tue Davis, Wed Davis, Sat Davis, Sun Davis
+- F (worth 38): Wed Sabonis, Sat Jr., Sun Sabonis
+- C (worth 35): Tue Gafford, Wed Allen, Sat Gafford, Sun Allen
+- UTIL (worth 35): Tue Collins, Wed Markkanen, Sat Garland, Sun Garland
+- UTIL (worth 46): Tue Irving, Wed Reaves, Fri Reaves, Sat Irving, Sun Reaves
+Who tries each open slot, by day. Each player has one home slot, so his games count once. 'Worth' = what the slot can expect from these tries: lock a try that beats what the later tries can still expect, else roll to the next one.
+Their best: Jayson Tatum 45, Keyonte George 38, Brandin Podziemski 34.
+
+THEIR LOCKS (ASSUMED)
+From games already played they hold 48 if they made the locks below. Depending on their real locks: 48 to 48.
+No lock assumed: each player holds his latest game.
+
+WAIVER PICKUPS
+No move. No rising free agent beats your roster by enough. The closest:
+1. Add Duncan Robinson (SF/SG DET), drop Lauri Markkanen: +0.1 per week (not enough).
+averaging 21 in 21 games vs projected 14 (+7), last 3: 24 → we now expect 19 (trust in real games 84%); minutes up: 24 → 30. Check if a teammate is out; the boost may end when he returns; 4 games left this week, 3 next
+2. Add Grayson Allen (SF/SG CHA), drop Lauri Markkanen: +0.1 per week (not enough).
+averaging 21 in 24 games vs projected 20 (+1), last 3: 30 → we now expect 22 (trust in real games 64%); 3 games left this week, 4 next
+3. Add Ace Bailey (PF/SF/SG UTA), drop Kyrie Irving: -0.2 per week (worse).
+averaging 21 in 30 games vs projected 18 (+2), last 3: 26 → we now expect 20 (trust in real games 68%); 3 games left this week, 3 next
+Only rising players are listed: beating their projection, or minutes up. Gain = how much more your open slots expect this week with him instead, plus half of next week, from the same slot plan as the lock calls. Your 13th and 14th players count, because they get tries. A move needs +4 for a free agent, +8 if it costs waiver priority (twice the Monday bar, so you don't churn mid-week).
+
+OUTLOOK CHANGES THIS WEEK
+- LaMelo Ball: 26.7 → 29.3 per game
+
+YOUR PLAYERS: PROJECTION VS REAL GAMES
+Player              Projected  Real avg  Last 3  Games  Now   Trust real  50/50 at
+Anthony Davis       38.2       40.5      47.7    25     40.7  76%         7       
+Jamal Murray        36.5       40.0      39.1    26     37.9  66%         11      
+Austin Reaves       37.4       35.1      37.4    23     36.5  63%         11      
+Kevin Durant        35.8       31.3      26.9    29     32.6  67%         11      
+Damian Lillard      32.3       28.1      30.1    18     29.5  80%         4       
+LaMelo Ball         32.6       25.2      42.7    23     29.3  63%         11      
+Kyrie Irving        35.0       27.6      16.5    20     28.6  81%         4       
+Domantas Sabonis    37.0       27.8      31.9    27     28.1  77%         7       
+Darius Garland      31.7       25.9      24.2    27     27.4  66%         11      
+Michael Porter Jr.  31.2       25.7      19.5    28     27.3  67%         11      
+Jarrett Allen       29.0       25.9      27.0    27     27.2  70%         9       
+Lauri Markkanen     34.0       22.0      17.2    14     26.8  53%         11      
+Coby White          28.5       22.4      30.6    20     26.2  61%         11      
+Daniel Gafford      20.5       21.7      20.9    27     23.0  66%         11      
+John Collins        24.2       17.0      21.5    28     19.7  67%         11      
+'Real avg' counts every game, locked or not, so a run of duds pulls 'Now' down. 'Last 3' shows the recent trend. 'Trust real' = how much real games count vs the projection. '50/50 at' = games until they count the same. Steady veterans take ~10 games; uncertain players switch faster.

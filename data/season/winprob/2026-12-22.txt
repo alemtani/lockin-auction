@@ -1,0 +1,2 @@
+Domantas Sabonis|bench|hold|51.3|54.3|bench:37.61:0.9445|hold:37.61:0.9445|0.04|no-match
+Austin Reaves|bench|bench|42.6|53.9|bench:46.22:0.9445|hold:46.13:0.9443|0.18|agree
