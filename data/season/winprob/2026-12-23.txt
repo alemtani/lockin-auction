@@ -1,0 +1,8 @@
+Anthony Davis|roll|roll|-2.6|49.9|lock:35.00:0.7420|roll:48.82:0.8140|-0.08|agree
+Daniel Gafford|lock|lock|11.8|51.9|lock:34.50:0.8139|roll:29.89:0.7819|0.00|agree
+Jarrett Allen|roll|lock|12.0|50.8|lock:31.25:0.8027|roll:30.94:0.7959|0.00|no-match
+Jamal Murray|roll|roll|10.6|49.9|lock:20.00:0.7303|roll:48.56:0.8711|0.00|agree
+John Collins|roll|roll|0.7|49.8|lock:17.25:0.6411|roll:27.00:0.7059|-0.12|agree
+Domantas Sabonis|roll|roll|12.1|50.3|lock:17.00:0.7190|roll:32.77:0.8047|-0.08|agree
+Austin Reaves|roll|roll|-2.6|49.4|lock:12.75:0.5815|roll:45.27:0.7964|-0.07|agree
+Michael Porter Jr.|roll|roll|8.1|50.9|lock:1.25:0.5727|roll:31.55:0.7755|-0.28|agree
