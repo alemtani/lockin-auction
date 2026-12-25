@@ -1,0 +1,2 @@
+Jamal Murray|lock|lock|-33.1|40.8|lock:67.50:0.8005|roll:46.81:0.6231|0.00|agree
+Austin Reaves|roll|roll|2.8|39.1|lock:17.50:0.6982|roll:41.40:0.8529|-0.21|agree
